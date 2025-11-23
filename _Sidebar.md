@@ -1,3 +1,3 @@
-**Hosting guides**
+Hosting guides
 
  - [[QNAP NAS Setup]]
