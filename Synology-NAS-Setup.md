@@ -42,6 +42,14 @@ sudo ip link set powermeter-macvlan up
 sudo ip route add 10.0.0.200/32 dev powermeter-macvlan
 ```
 
+7. Add a startup task via Control Panel -> Task Schedule so it persists after reboot.
+```sh
+ip link add powermeter-macvlan link eth0 type macvlan mode bridge
+ip addr add 10.0.0.200/32 dev powermeter-macvlan
+ip link set powermeter-macvlan up
+ip route add 10.0.0.200/32 dev powermeter-macvlan
+```
+
 ## Steps
 
 1. Open Container Manager and select Project -> **Create**.
@@ -98,6 +106,8 @@ services:
 networks:
   powermeter-macvlan:
     external: true
+    name: powermeter-macvlan
+    driver: macvlan
 
 ```
    
