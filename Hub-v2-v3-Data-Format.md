@@ -1,4 +1,4 @@
-# Efergy Data Format
+# Hub v2/v3 Data Format
 
 The hub sends data via `POST` requests to the `/h2` or `/h3` endpoint. The body of this request contains a pipe-delimited string with the sensor data.
 
