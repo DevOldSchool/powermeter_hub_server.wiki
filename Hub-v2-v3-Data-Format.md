@@ -29,7 +29,7 @@ Here is a breakdown of the data structure:
 | [0]   | 741459     | **Sensor ID** (`sid`): This is the unique ID for your transmitter. This is the **primary value** used by the logger. |
 | [1]   | 1          | **Transmitter Port**: The Efergy transmitter has 3-5 ports. This `1` likely indicates the data is from **Port 1**.   |
 | [2]   | EFCT       | **Sensor type**: A "Channel ID" that likely stands for **EF** (Efergy) + **CT** (Current Transformer).               |
-| [3]   | P1,2479.98 | **Port, Value**: Contains the port identifier (`P1`) and the actual power reading in Watts (`2479.98`).              |
+| [3]   | P1,2479.98 | **Port, Value**: Contains the port identifier (`P1`) and the actual power reading in milliamps (`2479.98`).              |
 
 The Python server parses the energy string to extract the **Sensor ID** (`741459`) and the **Value** (`2479.98`).
 It then logs this value to the database under a label like `efergy_h2_741459`.
@@ -42,7 +42,7 @@ It then logs this value to the database under a label like `efergy_h2_741459`.
 | [0]   | 815751    | **Sensor ID** (`sid`): This is the unique ID for your transmitter. This is the **primary value** used by the logger. |
 | [1]   | 1         | **Transmitter Port**: The Efergy transmitter has 3-5 ports. This `1` likely indicates the data is from **Port 1**.   |
 | [2]   | EFCT      | **Sensor ID**: A "Channel ID" that likely stands for **EF** (Efergy) + **CT** (Current Transformer).                 |
-| [3]   | P1,391.86 | **Port, Value**: Contains the port identifier (`P1`) and the actual power reading in Watts (`2479.98`).              |
+| [3]   | P1,391.86 | **Port, Value**: Contains the port identifier (`P1`) and the actual power reading in deciWatts (`391.86`).              |
 | [4]   | -66       | **Signal strength**: An indication of the signal strength between the sensor and hub.                                |
 
 **Ping packet** (application/eh-ping): `815686|815751|747952`
