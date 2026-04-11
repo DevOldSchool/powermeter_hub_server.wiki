@@ -50,3 +50,41 @@ It then logs this value to the database under a label like `efergy_h2_741459`.
 Pipe seperated sensor IDs.
 
 **Unknown packet**: `747952|0|EFMS1|M,96.00&T,0.00&L,0.00|-67`
+
+**Bulk packet** (`application/eh-datalog`, sent to `/h3bulk`) is binary.
+
+### Binary layout
+
+| Offset | Size | Format | Purpose |
+|--------|------|--------|---------|
+| 0x00   | 4    | little-endian `uint32` | Base timestamp (epoch seconds) |
+| 0x04   | 15   | 5 x 24-bit little-endian integers | Up to 5 sensor IDs |
+| 0x13   | 1    | byte | Reserved / observed constant `0x20` |
+| 0x14+  | 8 each | frame | Repeated reading frames |
+| end    | 2+   | `0xFFFF...` | Padding / end marker |
+
+### Sensor ID header
+
+The header stores up to five sensor IDs. Each sensor ID is a 24-bit little-endian integer.
+
+Example header bytes:
+```text
+21 B3 AE 69 D0 51 0C AB 60 0C 4A 63 0C 73 5F 0C 00 62 0C 20
+```
+
+This decodes as:
+* Base timestamp: 0x69AEB321 = 1773056801
+* Sensor IDs:
+  * 807376
+  * 811179
+  * 811850
+  * 810867
+  * 811520
+
+### Frame layout
+| Offset in frame | Size | Format | Purpose |
+|--------|------|--------|---------|
+| +0    | 2 | big-endian `uint16` | Offset seconds from base timestamp |
+| +2   | 2 | bytes | Checksum like field |
+| +4   | 4 | middle-endian float | Reading value in watts |
+
