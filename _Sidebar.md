@@ -8,3 +8,4 @@ Hosting guides
  - [[QNAP NAS Setup]]
  - [[Synology NAS Setup]]
  - [[Proxmox LXC Setup]]
+ - [[TrueNAS SCALE Setup]]
